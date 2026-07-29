@@ -1,6 +1,6 @@
 import { XMLParser } from "fast-xml-parser";
 
-type LentaRssItem = {
+type RssItem = {
   guid?: string | number;
   title?: string;
   link?: string;
@@ -8,17 +8,31 @@ type LentaRssItem = {
   pubDate?: string;
 };
 
-export default defineEventHandler(async () => {
-  const response = await fetch("https://lenta.ru/rss/news");
-  const xml = await response.text();
+const NEWS_SOURCES = [
+  {
+    name: "Lenta.ru",
+    url: "https://lenta.ru/rss/news",
+  },
+  {
+    name: "Агентство «Москва»",
+    url: "https://www.mskagency.ru/rss/index.rss",
+  },
+] as const;
+
+type NewsSource = (typeof NEWS_SOURCES)[number];
+
+const fetchNews = async (source: NewsSource) => {
+  const xml = await $fetch<string>(source.url, {
+    responseType: "text",
+  });
 
   const parser = new XMLParser();
   const parsedRss = parser.parse(xml);
 
-  const rssItems = parsedRss.rss.channel.item as LentaRssItem[];
+  const rssItems = parsedRss.rss.channel.item as RssItem[];
 
-  const lentaNews = rssItems.map((item, index) => ({
-    source: "Lenta.ru",
+  const news = rssItems.map((item, index) => ({
+    source: source.name,
     id: String(item.guid ?? item.link ?? index),
     title: item.title ?? "",
     description: item.description ?? "",
@@ -26,5 +40,14 @@ export default defineEventHandler(async () => {
     published_at: item.pubDate ?? "",
   }));
 
-  return lentaNews;
+  return news;
+};
+
+export default defineEventHandler(async () => {
+  const allNews = await Promise.all(NEWS_SOURCES.map((source) => fetchNews(source)));
+  const newsSortedByPublished = allNews
+    .flat()
+    .toSorted((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at));
+
+  return newsSortedByPublished;
 });
