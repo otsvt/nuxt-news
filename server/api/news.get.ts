@@ -6,6 +6,9 @@ type RssItem = {
   link?: string;
   description?: string;
   pubDate?: string;
+  enclosure?: {
+    url?: string;
+  };
 };
 
 const NEWS_SOURCES = [
@@ -34,7 +37,10 @@ const fetchNews = async (source: NewsSource) => {
     responseType: "text",
   });
 
-  const parser = new XMLParser();
+  const parser = new XMLParser({
+    ignoreAttributes: false,
+    attributeNamePrefix: "",
+  });
   const parsedRss = parser.parse(xml);
 
   const rssItems = parsedRss.rss.channel.item as RssItem[];
@@ -47,6 +53,7 @@ const fetchNews = async (source: NewsSource) => {
     title: item.title ?? "",
     description: item.description ?? "",
     link: item.link ?? "",
+    image_url: item.enclosure?.url ?? "",
     published_at: item.pubDate ?? "",
   }));
 

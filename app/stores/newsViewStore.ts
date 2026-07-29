@@ -3,7 +3,7 @@ export type ViewMode = "grid" | "list";
 const STORAGE_KEY = "news-view-mode";
 
 export const useNewsViewStore = defineStore("news-view", () => {
-  const viewMode = ref<ViewMode>("grid");
+  const viewMode = ref<ViewMode>("list");
 
   const setViewMode = (mode: ViewMode) => {
     viewMode.value = mode;
