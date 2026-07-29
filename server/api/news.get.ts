@@ -32,6 +32,13 @@ const NEWS_SOURCES = [
 
 type NewsSource = (typeof NEWS_SOURCES)[number];
 
+const clearTextFromHTML = (html: string) => {
+  return html
+    .replace(/<\/?[a-z][^>]*>/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+};
+
 const fetchNews = async (source: NewsSource) => {
   const xml = await $fetch<string>(source.rssUrl, {
     responseType: "text",
@@ -51,7 +58,7 @@ const fetchNews = async (source: NewsSource) => {
     source_domain: source.site.domain,
     id: String(item.guid ?? item.link ?? index),
     title: item.title ?? "",
-    description: item.description ?? "",
+    description: clearTextFromHTML(item.description ?? ""),
     link: item.link ?? "",
     image_url: item.enclosure?.url ?? "",
     published_at: item.pubDate ?? "",
