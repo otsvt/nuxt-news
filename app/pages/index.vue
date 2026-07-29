@@ -6,7 +6,7 @@
       <p>{{ item.description }}</p>
       <NuxtLink :to="item.link">подробнее</NuxtLink>
       <div>
-        <span>{{ item.source_url }}</span>
+        <span class="text-blue-500">{{ item.source_url }}</span>
         <p>{{ item.published_at }}</p>
       </div>
     </article>
