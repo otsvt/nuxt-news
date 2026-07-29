@@ -16,6 +16,10 @@
   body {
     @apply font-arial text-sm text-default bg-background;
   }
+
+  button {
+    @apply cursor-pointer transition-opacity hover:opacity-60 active:opacity-40;
+  }
 }
 
 @layer components {}
