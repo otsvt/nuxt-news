@@ -1,4 +1,4 @@
-type ViewMode = "grid" | "list";
+export type ViewMode = "grid" | "list";
 
 const STORAGE_KEY = "news-view-mode";
 

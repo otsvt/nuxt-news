@@ -12,12 +12,18 @@ const NEWS_SOURCES = [
   {
     name: "Lenta.ru",
     rssUrl: "https://lenta.ru/rss/news",
-    siteUrl: "https://lenta.ru",
+    site: {
+      domain: "lenta.ru",
+      url: "https://lenta.ru",
+    },
   },
   {
     name: "Агентство «Москва»",
     rssUrl: "https://www.mskagency.ru/rss/index.rss",
-    siteUrl: "https://www.mskagency.ru",
+    site: {
+      domain: "mskagency.ru",
+      url: "https://www.mskagency.ru",
+    },
   },
 ] as const;
 
@@ -35,7 +41,8 @@ const fetchNews = async (source: NewsSource) => {
 
   const news = rssItems.map((item, index) => ({
     source: source.name,
-    source_url: source.siteUrl,
+    source_url: source.site.url,
+    source_domain: source.site.domain,
     id: String(item.guid ?? item.link ?? index),
     title: item.title ?? "",
     description: item.description ?? "",

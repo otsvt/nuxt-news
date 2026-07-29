@@ -10,6 +10,7 @@
   --color-accent: #0029FF;
   --color-muted: #C4C4C4;
   --color-pure: #DCDCDC;
+  --color-pale: #FCFCFC;
 }
 
 @layer base {
@@ -17,8 +18,13 @@
     @apply font-arial text-sm text-default bg-background;
   }
 
+  a {
+    @apply inline-block;
+  }
+
+  a,
   button {
-    @apply cursor-pointer transition-opacity hover:opacity-60 active:opacity-40;
+    @apply cursor-pointer transition-opacity hover:opacity-70 active:opacity-40;
   }
 }
 

@@ -22,7 +22,7 @@
       </div>
     </div>
     <div :class="newsViewStore.viewMode === 'grid' ? 'grid md:grid-cols-2 gap-5' : 'flex flex-col gap-5'">
-      <ArticleItem v-for="item in news" :key="item.id" :item="item" />
+      <ArticleItem v-for="item in news" :key="item.id" :item="item" :view-mode="newsViewStore.viewMode" />
     </div>
   </section>
 </template>
