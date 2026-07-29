@@ -11,18 +11,20 @@ type RssItem = {
 const NEWS_SOURCES = [
   {
     name: "Lenta.ru",
-    url: "https://lenta.ru/rss/news",
+    rssUrl: "https://lenta.ru/rss/news",
+    siteUrl: "https://lenta.ru",
   },
   {
     name: "Агентство «Москва»",
-    url: "https://www.mskagency.ru/rss/index.rss",
+    rssUrl: "https://www.mskagency.ru/rss/index.rss",
+    siteUrl: "https://www.mskagency.ru",
   },
 ] as const;
 
 type NewsSource = (typeof NEWS_SOURCES)[number];
 
 const fetchNews = async (source: NewsSource) => {
-  const xml = await $fetch<string>(source.url, {
+  const xml = await $fetch<string>(source.rssUrl, {
     responseType: "text",
   });
 
@@ -33,6 +35,7 @@ const fetchNews = async (source: NewsSource) => {
 
   const news = rssItems.map((item, index) => ({
     source: source.name,
+    source_url: source.siteUrl,
     id: String(item.guid ?? item.link ?? index),
     title: item.title ?? "",
     description: item.description ?? "",
