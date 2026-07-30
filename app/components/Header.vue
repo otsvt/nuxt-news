@@ -2,7 +2,7 @@
   <header class="py-9 flex flex-col md:flex-row md:items-center md:justify-between gap-5 border-b border-decore">
     <div class="flex items-center justify-between gap-x-7.5">
       <h1 class="text-2xl md:text-3xl xl:text-4xl font-bold">Список новостей</h1>
-      <button class="p-2.5 flex-center rounded-full bg-white text-accent shadow">
+      <button class="p-2.5 flex-center rounded-full bg-white text-accent shadow" @click="resetSearch">
         <IconSprite icon-name="reload" icon-size="h-5 w-5" />
       </button>
     </div>
@@ -32,6 +32,16 @@ const searchNews = async () => {
       page: 1,
       source: source ?? undefined,
       search: searchInput.value || undefined,
+    },
+  });
+};
+
+const resetSearch = async () => {
+  searchInput.value = "";
+
+  await navigateTo({
+    query: {
+      page: 1,
     },
   });
 };
