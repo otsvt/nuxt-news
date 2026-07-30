@@ -44,6 +44,8 @@ const clearTextFromHTML = (html: string) => {
 const fetchNews = async (source: NewsSource) => {
   const xml = await $fetch<string>(source.rssUrl, {
     responseType: "text",
+    retry: 1,
+    timeout: 5000,
   });
 
   const parser = new XMLParser({
