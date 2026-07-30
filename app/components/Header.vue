@@ -41,4 +41,11 @@ const resetSearch = async () => {
     },
   });
 };
+
+watch(
+  () => route.query.search,
+  (search) => {
+    searchInput.value = typeof search === "string" ? search : "";
+  },
+);
 </script>
