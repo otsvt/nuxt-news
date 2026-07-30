@@ -72,6 +72,8 @@ const fetchNews = async (source: NewsSource) => {
 export default defineEventHandler(async (event) => {
   const query = getQuery(event);
 
+  const querySearch = typeof query.search === "string" ? query.search.trim().toLowerCase() : "";
+
   const queryPage = Number(query.page);
   const page = Number.isInteger(queryPage) && queryPage > 0 ? queryPage : 1;
   const startIndexForPage = (page - 1) * PAGE_SIZE;
@@ -89,8 +91,14 @@ export default defineEventHandler(async (event) => {
     .flat()
     .toSorted((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at));
 
-  const newsPerPage = newsSortedByPublished.slice(startIndexForPage, startIndexForPage + PAGE_SIZE);
-  const totalPages = Math.ceil(newsSortedByPublished.length / PAGE_SIZE);
+  const filteredNews = querySearch
+    ? newsSortedByPublished.filter((item) => {
+        return item.title.toLowerCase().includes(querySearch) || item.description.toLowerCase().includes(querySearch);
+      })
+    : newsSortedByPublished;
+
+  const newsPerPage = filteredNews.slice(startIndexForPage, startIndexForPage + PAGE_SIZE);
+  const totalPages = Math.ceil(filteredNews.length / PAGE_SIZE);
 
   return {
     news: newsPerPage,
