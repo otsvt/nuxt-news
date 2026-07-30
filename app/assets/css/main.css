@@ -15,6 +15,10 @@
 }
 
 @layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
   body {
     @apply font-arial text-sm text-default bg-background;
   }
