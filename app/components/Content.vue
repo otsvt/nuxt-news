@@ -2,9 +2,9 @@
   <section class="py-6 space-y-6">
     <div class="flex items-center justify-between">
       <div class="flex gap-x-3 font-bold">
-        <button class="text-accent">Все</button>
-        <button>Lenta.ru</button>
-        <button>Агентство «Москва»</button>
+        <button class="text-accent" @click="setSource(null)">Все</button>
+        <button @click="setSource('lenta.ru')">Lenta.ru</button>
+        <button @click="setSource('mskagency.ru')">Агентство «Москва»</button>
       </div>
       <ViewToggle :view-mode="newsViewStore.viewMode" @set-view-mode="newsViewStore.setViewMode" />
     </div>
@@ -15,16 +15,22 @@
 </template>
 
 <script setup lang="ts">
-import type { InternalApi } from "nitropack/types";
-
 import ArticleItem from "./ui/ArticleItem.vue";
 import ViewToggle from "./ui/ViewToggle.vue";
+import type { News, NewsSourceDomain } from "~/types/news.ts";
 
 const { news } = defineProps<{
-  news: InternalApi["/api/news"]["get"];
+  news: News;
+  source: string | null;
 }>();
 
 const newsViewStore = useNewsViewStore();
+
+const setSource = async (source: NewsSourceDomain | null) => {
+  await navigateTo({
+    query: { source: source ?? undefined },
+  });
+};
 
 onMounted(() => {
   newsViewStore.restoreViewMode();

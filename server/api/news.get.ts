@@ -57,7 +57,7 @@ const fetchNews = async (source: NewsSource) => {
     source: source.name,
     source_url: source.site.url,
     source_domain: source.site.domain,
-    id: String(item.guid ?? item.link ?? index),
+    id: item.link ?? `${source.site.domain}-${item.link ?? index}`,
     title: item.title ?? "",
     description: clearTextFromHTML(item.description ?? ""),
     link: item.link ?? "",

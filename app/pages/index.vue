@@ -1,13 +1,13 @@
 <template>
   <main class="max-w-280 mx-auto px-5">
     <Header />
-    <Content :news="news" />
+    <Content :news="news" :source="source" />
   </main>
 </template>
 
 <script setup lang="ts">
-import Content from "~/components/Content.vue";
 import Header from "~/components/Header.vue";
+import Content from "~/components/Content.vue";
 
 const route = useRoute();
 
