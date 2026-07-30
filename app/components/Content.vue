@@ -15,10 +15,10 @@
 </template>
 
 <script setup lang="ts">
-import Alert from "./ui/Alert.vue";
-import ArticleItem from "./ui/ArticleItem.vue";
 import SourceToggle from "./ui/SourceToggle.vue";
 import ViewToggle from "./ui/ViewToggle.vue";
+import ArticleItem from "./ui/ArticleItem.vue";
+import Alert from "./ui/Alert.vue";
 import type { News, CorrectSourceQuery } from "~/types/news";
 
 const { news } = defineProps<{

@@ -89,5 +89,11 @@ export default defineEventHandler(async (event) => {
     .flat()
     .toSorted((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at));
 
-  return newsSortedByPublished.slice(startIndexForPage, startIndexForPage + PAGE_SIZE);
+  const newsPerPage = newsSortedByPublished.slice(startIndexForPage, startIndexForPage + PAGE_SIZE);
+  const totalPages = Math.ceil(newsSortedByPublished.length / PAGE_SIZE);
+
+  return {
+    news: newsPerPage,
+    totalPages,
+  };
 });

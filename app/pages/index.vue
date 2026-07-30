@@ -1,7 +1,7 @@
 <template>
   <main class="max-w-280 mx-auto px-5">
     <Header />
-    <Content :news="news" :source="source" />
+    <Content :news="newsData.news" :source="source" />
   </main>
 </template>
 
@@ -28,7 +28,7 @@ const source = computed<CorrectSourceQuery>(() => {
   return null;
 });
 
-const { data: news } = await useAsyncData(
+const { data: newsData } = await useAsyncData(
   "news",
   () =>
     $fetch("/api/news", {
@@ -39,7 +39,10 @@ const { data: news } = await useAsyncData(
     }),
   {
     watch: [page, source],
-    default: () => [],
+    default: () => ({
+      news: [],
+      totalPages: 0,
+    }),
   },
 );
 </script>
