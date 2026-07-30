@@ -17,20 +17,16 @@
 
 <script setup lang="ts">
 import IconSprite from "./ui/IconSprite.vue";
-import type { CorrectSourceQuery } from "~/types/news";
 
-const { source, search } = defineProps<{
-  source: CorrectSourceQuery;
-  search: string;
-}>();
+const route = useRoute();
 
-const searchInput = ref(search);
+const searchInput = ref(typeof route.query.search === "string" ? route.query.search : "");
 
 const searchNews = async () => {
   await navigateTo({
     query: {
+      ...route.query,
       page: 1,
-      source: source ?? undefined,
       search: searchInput.value || undefined,
     },
   });

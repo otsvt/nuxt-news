@@ -23,22 +23,31 @@ import PagePagination from "./ui/PagePagination.vue";
 import Alert from "./ui/Alert.vue";
 import type { News, CorrectSourceQuery } from "~/types/news";
 
-const { news, source, search } = defineProps<{
+const { news } = defineProps<{
   news: News;
-  source: CorrectSourceQuery;
   totalPages: number;
-  page: number;
-  search: string;
 }>();
 
+const route = useRoute();
 const newsViewStore = useNewsViewStore();
+
+const page = computed(() => Number(route.query.page));
+const source = computed<CorrectSourceQuery>(() => {
+  const querySource = route.query.source as CorrectSourceQuery;
+
+  if (querySource === "lenta.ru" || querySource === "mskagency.ru") {
+    return querySource;
+  }
+
+  return null;
+});
 
 const setSource = async (source: CorrectSourceQuery) => {
   await navigateTo({
     query: {
+      ...route.query,
       page: 1,
       source: source ?? undefined,
-      search: search || undefined,
     },
   });
 };
@@ -46,9 +55,8 @@ const setSource = async (source: CorrectSourceQuery) => {
 const setPage = async (page: number) => {
   await navigateTo({
     query: {
+      ...route.query,
       page: page,
-      source: source ?? undefined,
-      search: search || undefined,
     },
   });
 };
