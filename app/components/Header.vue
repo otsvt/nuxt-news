@@ -30,7 +30,7 @@ const searchNews = async () => {
   await navigateTo({
     query: {
       page: 1,
-      source: source,
+      source: source ?? undefined,
       search: searchInput.value || undefined,
     },
   });
