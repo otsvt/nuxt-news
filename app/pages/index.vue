@@ -10,7 +10,13 @@ import Header from "~/components/Header.vue";
 import Content from "~/components/Content.vue";
 import type { CorrectSourceQuery } from "~/types/news";
 
+definePageMeta({
+  middleware: "pagination",
+});
+
 const route = useRoute();
+
+const page = computed(() => Number(route.query.page));
 
 const source = computed<CorrectSourceQuery>(() => {
   const querySource = route.query.source as CorrectSourceQuery;
@@ -20,12 +26,6 @@ const source = computed<CorrectSourceQuery>(() => {
   }
 
   return null;
-});
-
-const page = computed<number>(() => {
-  const queryPage = Number(route.query.page);
-
-  return Number.isInteger(queryPage) && queryPage > 0 ? queryPage : 1;
 });
 
 const { data: news } = await useAsyncData(
