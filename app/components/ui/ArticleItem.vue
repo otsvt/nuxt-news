@@ -22,10 +22,10 @@
 </template>
 
 <script setup lang="ts">
-import type { InternalApi } from "nitropack/types";
+import type { News } from "~/types/news";
 
 defineProps<{
-  item: InternalApi["/api/news"]["get"][number];
+  item: News[number];
   viewMode: ViewMode;
 }>();
 

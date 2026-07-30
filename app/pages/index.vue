@@ -1,7 +1,7 @@
 <template>
   <main class="max-w-280 mx-auto px-5">
     <Header />
-    <Content :news="newsData.news" :source="source" />
+    <Content :news="newsData.news" :total-pages="newsData.totalPages" :source="source" :page="page" />
   </main>
 </template>
 
