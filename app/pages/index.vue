@@ -8,11 +8,18 @@
 <script setup lang="ts">
 import Header from "~/components/Header.vue";
 import Content from "~/components/Content.vue";
+import type { CorrectSourceQuery } from "~/types/news";
 
 const route = useRoute();
 
-const source = computed(() => {
-  return typeof route.query.source === "string" ? route.query.source : null;
+const source = computed<CorrectSourceQuery>(() => {
+  const querySource = route.query.source as CorrectSourceQuery;
+
+  if (querySource === "lenta.ru" || querySource === "mskagency.ru") {
+    return querySource;
+  }
+
+  return null;
 });
 
 const { data: news } = await useAsyncData(

@@ -1,11 +1,7 @@
 <template>
   <section class="py-6 space-y-6">
     <div class="flex items-center justify-between">
-      <div class="flex gap-x-3 font-bold">
-        <button class="text-accent" @click="setSource(null)">Все</button>
-        <button @click="setSource('lenta.ru')">Lenta.ru</button>
-        <button @click="setSource('mskagency.ru')">Агентство «Москва»</button>
-      </div>
+      <SourceToggle :source="source" @set-source="setSource" />
       <ViewToggle :view-mode="newsViewStore.viewMode" @set-view-mode="newsViewStore.setViewMode" />
     </div>
     <div :class="{ grid: 'grid md:grid-cols-2 gap-5', list: 'flex flex-col gap-5' }[newsViewStore.viewMode]">
@@ -16,17 +12,18 @@
 
 <script setup lang="ts">
 import ArticleItem from "./ui/ArticleItem.vue";
+import SourceToggle from "./ui/SourceToggle.vue";
 import ViewToggle from "./ui/ViewToggle.vue";
-import type { News, NewsSourceDomain } from "~/types/news.ts";
+import type { News, CorrectSourceQuery } from "~/types/news";
 
 const { news } = defineProps<{
   news: News;
-  source: string | null;
+  source: CorrectSourceQuery;
 }>();
 
 const newsViewStore = useNewsViewStore();
 
-const setSource = async (source: NewsSourceDomain | null) => {
+const setSource = async (source: CorrectSourceQuery) => {
   await navigateTo({
     query: { source: source ?? undefined },
   });
