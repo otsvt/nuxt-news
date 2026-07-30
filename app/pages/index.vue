@@ -9,7 +9,23 @@
 import Content from "~/components/Content.vue";
 import Header from "~/components/Header.vue";
 
-const { data: news } = await useAsyncData("news", () => $fetch("/api/news"), {
-  default: () => [],
+const route = useRoute();
+
+const source = computed(() => {
+  return typeof route.query.source === "string" ? route.query.source : null;
 });
+
+const { data: news } = await useAsyncData(
+  "news",
+  () =>
+    $fetch("/api/news", {
+      query: {
+        source: source.value,
+      },
+    }),
+  {
+    watch: [source],
+    default: () => [],
+  },
+);
 </script>

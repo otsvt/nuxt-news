@@ -31,6 +31,7 @@ const NEWS_SOURCES = [
 ] as const;
 
 type NewsSource = (typeof NEWS_SOURCES)[number];
+type NewsSourceDomain = NewsSource["site"]["domain"];
 
 const clearTextFromHTML = (html: string) => {
   return html
@@ -67,8 +68,17 @@ const fetchNews = async (source: NewsSource) => {
   return news;
 };
 
-export default defineEventHandler(async () => {
-  const allNews = await Promise.all(NEWS_SOURCES.map((source) => fetchNews(source)));
+export default defineEventHandler(async (event) => {
+  const query = getQuery(event);
+  const querySource = NEWS_SOURCES.some((source) => source.site.domain === query.source)
+    ? (query.source as NewsSourceDomain)
+    : null;
+
+  const sourcesToFetch = querySource
+    ? NEWS_SOURCES.filter((source) => source.site.domain === querySource)
+    : NEWS_SOURCES;
+
+  const allNews = await Promise.all(sourcesToFetch.map((source) => fetchNews(source)));
   const newsSortedByPublished = allNews
     .flat()
     .toSorted((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at));
