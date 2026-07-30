@@ -4,13 +4,18 @@
       <SourceToggle :source="source" @set-source="setSource" />
       <ViewToggle :view-mode="newsViewStore.viewMode" @set-view-mode="newsViewStore.setViewMode" />
     </div>
-    <div :class="{ grid: 'grid md:grid-cols-2 gap-5', list: 'flex flex-col gap-5' }[newsViewStore.viewMode]">
+    <div
+      v-if="news.length"
+      :class="{ grid: 'grid md:grid-cols-2 gap-5', list: 'flex flex-col gap-5' }[newsViewStore.viewMode]"
+    >
       <ArticleItem v-for="item in news" :key="item.id" :item="item" :view-mode="newsViewStore.viewMode" />
     </div>
+    <Alert v-else title="По вашему запросу ничего не найдено." />
   </section>
 </template>
 
 <script setup lang="ts">
+import Alert from "./ui/Alert.vue";
 import ArticleItem from "./ui/ArticleItem.vue";
 import SourceToggle from "./ui/SourceToggle.vue";
 import ViewToggle from "./ui/ViewToggle.vue";
