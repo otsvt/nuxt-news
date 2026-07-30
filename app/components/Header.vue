@@ -6,8 +6,8 @@
         <IconSprite icon-name="reload" icon-size="h-5 w-5" />
       </button>
     </div>
-    <form class="pl-3 flex justify-between items-center shadow text-pure">
-      <input type="text" class="w-full text-xl text-default outline-pure" />
+    <form class="pl-3 flex justify-between items-center shadow text-pure" @submit.prevent="searchNews">
+      <input v-model.trim="searchInput" type="text" class="w-full text-xl text-default outline-pure" />
       <button class="p-2.5">
         <IconSprite icon-name="search" icon-size="h-5 w-5" />
       </button>
@@ -17,4 +17,22 @@
 
 <script setup lang="ts">
 import IconSprite from "./ui/IconSprite.vue";
+import type { CorrectSourceQuery } from "~/types/news";
+
+const { source, search } = defineProps<{
+  source: CorrectSourceQuery;
+  search: string;
+}>();
+
+const searchInput = ref(search);
+
+const searchNews = async () => {
+  await navigateTo({
+    query: {
+      page: 1,
+      source: source,
+      search: searchInput.value || undefined,
+    },
+  });
+};
 </script>

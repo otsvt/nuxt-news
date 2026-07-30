@@ -11,7 +11,7 @@
       <ArticleItem v-for="item in news" :key="item.id" :item="item" :view-mode="newsViewStore.viewMode" />
     </div>
     <Alert v-else title="По вашему запросу ничего не найдено." />
-    <PagePagination :current-page="page" :total-pages="totalPages" @set-page="setPage" />
+    <PagePagination v-if="totalPages > 1" :current-page="page" :total-pages="totalPages" @set-page="setPage" />
   </section>
 </template>
 
@@ -23,24 +23,33 @@ import PagePagination from "./ui/PagePagination.vue";
 import Alert from "./ui/Alert.vue";
 import type { News, CorrectSourceQuery } from "~/types/news";
 
-const { news, source } = defineProps<{
+const { news, source, search } = defineProps<{
   news: News;
   source: CorrectSourceQuery;
   totalPages: number;
   page: number;
+  search: string;
 }>();
 
 const newsViewStore = useNewsViewStore();
 
 const setSource = async (source: CorrectSourceQuery) => {
   await navigateTo({
-    query: { page: 1, source: source ?? undefined },
+    query: {
+      page: 1,
+      source: source ?? undefined,
+      search: search || undefined,
+    },
   });
 };
 
 const setPage = async (page: number) => {
   await navigateTo({
-    query: { page: page, source: source ?? undefined },
+    query: {
+      page: page,
+      source: source ?? undefined,
+      search: search || undefined,
+    },
   });
 };
 

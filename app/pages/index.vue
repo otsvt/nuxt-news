@@ -1,7 +1,7 @@
 <template>
   <main class="max-w-280 mx-auto px-5">
-    <Header />
-    <Content :news="newsData.news" :total-pages="newsData.totalPages" :source="source" :page="page" />
+    <Header :search="search" :source="source" />
+    <Content :news="newsData.news" :total-pages="newsData.totalPages" :search="search" :source="source" :page="page" />
   </main>
 </template>
 
@@ -28,6 +28,10 @@ const source = computed<CorrectSourceQuery>(() => {
   return null;
 });
 
+const search = computed(() => {
+  return typeof route.query.search === "string" ? route.query.search : "";
+});
+
 const { data: newsData } = await useAsyncData(
   "news",
   () =>
@@ -35,10 +39,11 @@ const { data: newsData } = await useAsyncData(
       query: {
         page: page.value,
         source: source.value,
+        search: search.value,
       },
     }),
   {
-    watch: [page, source],
+    watch: [page, source, search],
     default: () => ({
       news: [],
       totalPages: 0,
