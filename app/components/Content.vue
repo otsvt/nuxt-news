@@ -25,7 +25,7 @@ const newsViewStore = useNewsViewStore();
 
 const setSource = async (source: CorrectSourceQuery) => {
   await navigateTo({
-    query: { source: source ?? undefined },
+    query: { page: 1, source: source ?? undefined },
   });
 };
 

@@ -29,6 +29,7 @@ const NEWS_SOURCES = [
     },
   },
 ] as const;
+const PAGE_SIZE = 4;
 
 type NewsSource = (typeof NEWS_SOURCES)[number];
 type NewsSourceDomain = NewsSource["site"]["domain"];
@@ -70,6 +71,11 @@ const fetchNews = async (source: NewsSource) => {
 
 export default defineEventHandler(async (event) => {
   const query = getQuery(event);
+
+  const queryPage = Number(query.page);
+  const page = Number.isInteger(queryPage) && queryPage > 0 ? queryPage : 1;
+  const startIndexForPage = (page - 1) * PAGE_SIZE;
+
   const querySource = NEWS_SOURCES.some((source) => source.site.domain === query.source)
     ? (query.source as NewsSourceDomain)
     : null;
@@ -83,5 +89,5 @@ export default defineEventHandler(async (event) => {
     .flat()
     .toSorted((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at));
 
-  return newsSortedByPublished;
+  return newsSortedByPublished.slice(startIndexForPage, startIndexForPage + PAGE_SIZE);
 });

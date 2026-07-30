@@ -22,16 +22,23 @@ const source = computed<CorrectSourceQuery>(() => {
   return null;
 });
 
+const page = computed<number>(() => {
+  const queryPage = Number(route.query.page);
+
+  return Number.isInteger(queryPage) && queryPage > 0 ? queryPage : 1;
+});
+
 const { data: news } = await useAsyncData(
   "news",
   () =>
     $fetch("/api/news", {
       query: {
+        page: page.value,
         source: source.value,
       },
     }),
   {
-    watch: [source],
+    watch: [page, source],
     default: () => [],
   },
 );
