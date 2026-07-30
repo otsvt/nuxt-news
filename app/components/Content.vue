@@ -6,22 +6,9 @@
         <button>Lenta.ru</button>
         <button>Агентство «Москва»</button>
       </div>
-      <div class="flex items-center gap-3">
-        <button
-          :class="newsViewStore.viewMode === 'list' ? 'text-accent' : 'text-muted'"
-          @click="newsViewStore.setViewMode('list')"
-        >
-          <IconSprite icon-name="list-view" icon-size="h-4.5 w-4.5" />
-        </button>
-        <button
-          :class="newsViewStore.viewMode === 'grid' ? 'text-accent' : 'text-muted'"
-          @click="newsViewStore.setViewMode('grid')"
-        >
-          <IconSprite icon-name="grid-view" icon-size="h-4.5 w-4.5" />
-        </button>
-      </div>
+      <ViewToggle :view-mode="newsViewStore.viewMode" @setViewMode="newsViewStore.setViewMode" />
     </div>
-    <div :class="newsViewStore.viewMode === 'grid' ? 'grid md:grid-cols-2 gap-5' : 'flex flex-col gap-5'">
+    <div :class="{ grid: 'grid md:grid-cols-2 gap-5', list: 'flex flex-col gap-5' }[newsViewStore.viewMode]">
       <ArticleItem v-for="item in news" :key="item.id" :item="item" :view-mode="newsViewStore.viewMode" />
     </div>
   </section>
@@ -32,6 +19,7 @@ import type { InternalApi } from "nitropack/types";
 
 import ArticleItem from "./ui/ArticleItem.vue";
 import IconSprite from "./ui/IconSprite.vue";
+import ViewToggle from "./ui/ViewToggle.vue";
 
 const { news } = defineProps<{
   news: InternalApi["/api/news"]["get"];
