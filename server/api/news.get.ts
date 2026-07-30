@@ -86,10 +86,21 @@ export default defineEventHandler(async (event) => {
     ? NEWS_SOURCES.filter((source) => source.site.domain === querySource)
     : NEWS_SOURCES;
 
-  const allNews = await Promise.all(sourcesToFetch.map((source) => fetchNews(source)));
-  const newsSortedByPublished = allNews
-    .flat()
-    .toSorted((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at));
+  const newsResults = await Promise.allSettled(sourcesToFetch.map((source) => fetchNews(source)));
+  const allSourcesFailed = newsResults.every((result) => result.status === "rejected");
+
+  if (allSourcesFailed) {
+    throw createError({
+      statusCode: 502,
+      statusMessage: "News sources are unavailable",
+    });
+  }
+
+  const allNews = newsResults.flatMap((result) => {
+    return result.status === "fulfilled" ? result.value : [];
+  });
+
+  const newsSortedByPublished = allNews.toSorted((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at));
 
   const filteredNews = querySearch
     ? newsSortedByPublished.filter((item) => {
