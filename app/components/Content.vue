@@ -31,7 +31,7 @@ const { news } = defineProps<{
 const route = useRoute();
 const newsViewStore = useNewsViewStore();
 
-const page = computed(() => Number(route.query.page));
+const page = computed(() => Number(route.params.page));
 const source = computed<CorrectSourceQuery>(() => {
   const querySource = route.query.source as CorrectSourceQuery;
 
@@ -44,20 +44,18 @@ const source = computed<CorrectSourceQuery>(() => {
 
 const setSource = async (source: CorrectSourceQuery) => {
   await navigateTo({
+    path: "/feed/1",
     query: {
-      ...route.query,
-      page: 1,
       source: source ?? undefined,
+      search: route.query.search,
     },
   });
 };
 
 const setPage = async (page: number) => {
   await navigateTo({
-    query: {
-      ...route.query,
-      page: page,
-    },
+    path: `/feed/${page}`,
+    query: route.query,
   });
 };
 

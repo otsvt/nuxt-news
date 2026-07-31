@@ -1,5 +1,5 @@
 export default defineNuxtRouteMiddleware((to) => {
-  const page = Number(to.query.page);
+  const page = Number(to.params.page);
 
   if (Number.isInteger(page) && page > 0) {
     return;
@@ -7,10 +7,10 @@ export default defineNuxtRouteMiddleware((to) => {
 
   return navigateTo(
     {
-      path: to.path,
+      path: "/feed/1",
       query: {
-        ...to.query,
-        page: 1,
+        source: to.query.source,
+        search: to.query.search,
       },
     },
     {

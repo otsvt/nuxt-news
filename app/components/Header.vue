@@ -24,9 +24,9 @@ const searchInput = ref(typeof route.query.search === "string" ? route.query.sea
 
 const searchNews = async () => {
   await navigateTo({
+    path: "/feed/1",
     query: {
-      ...route.query,
-      page: 1,
+      source: route.query.source,
       search: searchInput.value || undefined,
     },
   });
@@ -36,9 +36,7 @@ const resetSearch = async () => {
   searchInput.value = "";
 
   await navigateTo({
-    query: {
-      page: 1,
-    },
+    path: "/feed/1",
   });
 };
 
